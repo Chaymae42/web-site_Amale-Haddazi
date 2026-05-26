@@ -3,8 +3,8 @@ import { useRef } from "react";
 import { Sparkles, PenLine, Gem, Handshake, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-import signe1 from "@assets/signature/signe1.jpg";
-import signe6 from "@assets/signature/signe6.jpg";
+import signe1 from "@assets/Signature/signe1.jpg";
+import signe6 from "@assets/Signature/signe6.jpg";
 
 const pillars = [
   {
