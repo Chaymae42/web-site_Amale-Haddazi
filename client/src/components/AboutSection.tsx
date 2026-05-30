@@ -1,7 +1,9 @@
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { Sparkles, Quote, Feather, Heart, Award } from "lucide-react";
+import { Sparkles, Quote, Feather, Heart, Award, ArrowRight } from "lucide-react";
 import aboutBg from "@assets/0a3deca7-eb91-4a9b-9231-c9b4fbd592af_1765987299925.jpg";
 import { useRef } from "react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 
 export function AboutSection() {
   const ref = useRef(null);
@@ -178,10 +180,9 @@ export function AboutSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3, duration: 0.45 }}
-              className="pt-8 border-t border-[#d4af37]/20"
+              className="pt-8 border-t border-[#d4af37]/20 space-y-6"
             >
               <div className="flex items-center gap-6">
-                {/* Signature générée */}
                 <div className="relative">
                   <span 
                     className="font-serif text-4xl md:text-5xl italic text-[#d4af37] opacity-80 hover:opacity-100 transition-opacity duration-500"
@@ -192,7 +193,6 @@ export function AboutSection() {
                   >
                     H.AMALE
                   </span>
-                  {/* Ligne décorative sous la signature */}
                   <div className="absolute -bottom-1 left-0 w-full h-[1px] bg-gradient-to-r from-[#d4af37]/60 via-[#d4af37]/30 to-transparent" />
                 </div>
                 <div className="h-12 w-[1px] bg-[#d4af37]/30" />
@@ -201,6 +201,16 @@ export function AboutSection() {
                   <p className="text-muted-foreground text-sm tracking-wide">Auteure & Poétesse</p>
                 </div>
               </div>
+
+              <Button
+                asChild
+                className="btn-luxury text-white hover:text-white rounded-none px-8 py-5 uppercase tracking-[0.15em] font-bold text-xs"
+              >
+                <Link href="/about">
+                  En savoir plus
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
             </motion.div>
           </motion.div>
         </div>

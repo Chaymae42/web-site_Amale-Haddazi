@@ -10,8 +10,18 @@ import { EventsSection } from "@/components/EventsSection";
 import { GallerySection } from "@/components/GallerySection";
 import { SignatureSection } from "@/components/SignatureSection";
 import { LifestyleSection } from "@/components/LifestyleSection";
+import { useEffect, useLayoutEffect } from "react";
+import { runHomeSectionScroll } from "@/lib/scrollToSection";
 
 export default function Home() {
+  useLayoutEffect(() => {
+    runHomeSectionScroll();
+  }, []);
+
+  useEffect(() => {
+    runHomeSectionScroll();
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-[#d4af37]/30 selection:text-foreground relative overflow-x-hidden">
       {/* Noise Texture Overlay */}

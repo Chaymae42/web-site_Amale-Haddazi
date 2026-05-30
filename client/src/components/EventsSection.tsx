@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Calendar, MapPin } from "lucide-react";
 import {
@@ -9,79 +10,11 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-
-import event1 from "@assets/Events/event1.jpg";
-import event2 from "@assets/Events/event2.jpg";
-import event3 from "@assets/Events/event3.jpg";
-import event4 from "@assets/Events/event4.jpg";
-
-type EventItem = {
-  id: number;
-  title: string;
-  type: "Lecture" | "Spectacle" | "Salon";
-  date: string;
-  location: string;
-  description: string;
-  details: string;
-  image: string;
-  status: "Passé" | "À venir" | "Bientôt" | "Complet";
-};
-
-const events: EventItem[] = [
-  {
-    id: 1,
-    title: "Le pouls de l'alphabet - Soirée poétique",
-    type: "Lecture",
-    date: "11 FÉV 2022",
-    location: "Casablanca, Maroc",
-    description: "Soirée poétique et musicale avec Amale Haddazi.",
-    details:
-      "Organisée par La Maison de la Poésie à Marrakech, cette rencontre a réuni lecture poétique, musique et partage avec le public. L'événement met en avant la voix d'Amale Haddazi et la présence vivante du poème sur scène.",
-    image: event1,
-    status: "Passé",
-  },
-  {
-    id: 2,
-    title: "Festival de Poésie de Medellín",
-    type: "Spectacle",
-    date: "31 AOÛT 2020",
-    location: "Medellín, Colombie (en ligne)",
-    description: "Participation au Festival international de poésie de Medellín.",
-    details:
-      "Lecture poétique dans le cadre du 30e Festival international de poésie de Medellín. La participation s'est déroulée en ligne et a inscrit l'univers d'Amale Haddazi dans une programmation internationale ouverte aux voix poétiques du monde.",
-    image: event2,
-    status: "Passé",
-  },
-  {
-    id: 3,
-    title: "Une soirée artistique - un défi à l'obscurité",
-    type: "Salon",
-    date: "22 FÉV 2018",
-    location: "Dar Al Thaqafa, Beni Mellal",
-    description: "Soirée artistique autour du recueil « Malgré l'obscurité ».",
-    details:
-      "Rencontre artistique à Dar Al Thaqafa de Beni Mellal, avec lecture, échange et signature du diwan « Malgré l'obscurité ». Le rendez-vous a eu lieu à 19h00 et a proposé un moment autour de l'écriture, de la lumière et de la résistance poétique.",
-    image: event4,
-    status: "Passé",
-  },
-  {
-    id: 4,
-    title: "Cérémonie de signature - Une lettre et demie",
-    type: "Salon",
-    date: "13 FÉV 2016",
-    location: "Salon du livre, Casablanca",
-    description: "Signature du recueil « Une lettre et demie signifie ».",
-    details:
-      "Cérémonie de signature au Salon du livre de Casablanca, au stand Fadaat. Cette rencontre a permis au public de découvrir le recueil « Une lettre et demie signifie » et d'échanger directement avec Amale Haddazi autour de son travail poétique.",
-    image: event3,
-    status: "Passé",
-  },
-];
+import { events } from "@/data/events";
 
 export function EventsSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "0px 0px 120px 0px" });
-  const [selectedEvent, setSelectedEvent] = useState<number | null>(null);
 
   return (
     <section id="events" className="py-32 relative overflow-hidden" ref={ref}>
@@ -167,19 +100,11 @@ export function EventsSection() {
                         </p>
 
                         <Button
-                          onClick={() => setSelectedEvent(selectedEvent === event.id ? null : event.id)}
+                          asChild
                           className="btn-luxury text-white hover:text-white w-full uppercase tracking-[0.15em] rounded-none py-5 font-bold text-xs"
                         >
-                          {selectedEvent === event.id ? "Masquer les détails" : "Plus de détails"}
+                          <Link href={`/events/${event.id}`}>Plus de détails</Link>
                         </Button>
-
-                        {selectedEvent === event.id && (
-                          <div className="mt-4 border-t border-[#d4af37]/20 pt-4">
-                            <p className="text-sm text-foreground/70 leading-relaxed">
-                              {event.details}
-                            </p>
-                          </div>
-                        )}
                       </div>
                     </div>
                   </motion.article>

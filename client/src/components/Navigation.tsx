@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import logo from "@assets/6_1765984502369.png";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
+import { isInternalPage } from "@/lib/routes";
+import { scrollToSectionElement } from "@/lib/scrollToSection";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,8 +14,8 @@ export function Navigation() {
   const [location, setLocation] = useLocation();
 
   useEffect(() => {
-    // Désactive la sélection sur la page articles
-    if (location === "/articles") {
+    // Désactive la sélection sur les pages internes
+    if (isInternalPage(location)) {
       setActiveSection("");
       setScrolled(false);
       return;
@@ -51,26 +53,13 @@ export function Navigation() {
   const handleScroll = (id: string) => {
     setIsOpen(false);
     const sectionId = id.replace("#", "");
-    const smoothScrollToSection = (attempt = 0) => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-        return;
-      }
 
-      if (attempt < 12) {
-        window.setTimeout(() => smoothScrollToSection(attempt + 1), 30);
-      }
-    };
-    
-    // If we're not on home page, redirect to home with hash
     if (location !== "/") {
-      setLocation("/" + id);
-      // Try immediately and retry briefly while route mounts.
-      smoothScrollToSection();
-    } else {
-      smoothScrollToSection();
+      window.location.assign(`/#${sectionId}`);
+      return;
     }
+
+    scrollToSectionElement(sectionId, "smooth");
   };
 
   return (
@@ -80,7 +69,7 @@ export function Navigation() {
         animate={{ y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
         className={`fixed w-full z-50 top-0 left-0 transition-all duration-300 ${
-          (location === "/articles" || scrolled)
+          (isInternalPage(location) || scrolled)
             ? "h-20 bg-black/95 backdrop-blur-xl border-b border-[#d4af37]/20 shadow-lg shadow-black/20" 
             : "h-24 bg-gradient-to-b from-black/85 to-transparent border-b-0"
         }`}

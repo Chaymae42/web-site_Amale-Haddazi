@@ -1,67 +1,13 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, BookOpen, Clock, Calendar, ArrowRight, Sparkles } from "lucide-react";
+import { BookOpen, Clock, Calendar, ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "wouter";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { useEffect } from "react";
-
-const articles = [
-  {
-    id: 1,
-    title: "La puissance du silence",
-    excerpt: "Comment l'absence de mots peut parfois crier plus fort que les vers eux-mêmes. Une exploration profonde de ce que le silence révèle dans la poésie moderne.",
-    date: "12 DÉC 2024",
-    readTime: "5 MIN",
-    category: "Poésie",
-    image: "https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800"
-  },
-  {
-    id: 2,
-    title: "L'art de la calligraphie arabe",
-    excerpt: "Quand le mouvement de la main rejoint le souffle de l'esprit. Découvrez l'histoire millénaire de cet art sacré qui transforme les lettres en œuvres d'art.",
-    date: "05 NOV 2024",
-    readTime: "7 MIN",
-    category: "Art",
-    image: "https://images.unsplash.com/photo-1618556658017-82a9e4841dc0?w=800"
-  },
-  {
-    id: 3,
-    title: "Pourquoi la beauté compte",
-    excerpt: "La recherche de l'esthétique est un acte de résistance spirituelle. Dans un monde qui valorise l'utile, la beauté nous rappelle notre humanité.",
-    date: "28 OCT 2024",
-    readTime: "4 MIN",
-    category: "Philosophie",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800"
-  },
-  {
-    id: 4,
-    title: "Les mots qui guérissent",
-    excerpt: "La poésie comme thérapie de l'âme. Comment les vers peuvent apaiser les blessures invisibles et ouvrir des chemins vers la guérison intérieure.",
-    date: "15 OCT 2024",
-    readTime: "6 MIN",
-    category: "Poésie",
-    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800"
-  },
-  {
-    id: 5,
-    title: "L'héritage des poètes arabes",
-    excerpt: "De Mutanabbi à Mahmoud Darwish, voyage à travers les siècles de poésie arabe qui ont façonné la littérature mondiale.",
-    date: "01 OCT 2024",
-    readTime: "8 MIN",
-    category: "Histoire",
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=800"
-  },
-  {
-    id: 6,
-    title: "Écrire dans l'obscurité",
-    excerpt: "Comment les moments difficiles peuvent devenir source d'inspiration. La créativité comme lumière dans les ténèbres de l'existence.",
-    date: "20 SEP 2024",
-    readTime: "5 MIN",
-    category: "Réflexion",
-    image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800"
-  }
-];
+import { articles } from "@/data/articles";
+import aboutBg from "@assets/0a3deca7-eb91-4a9b-9231-c9b4fbd592af_1765987299925.jpg";
+import { BackToSectionLink } from "@/components/detail/BackToSectionLink";
 
 export default function Articles() {
   // Scroll to top when page loads
@@ -78,8 +24,8 @@ export default function Articles() {
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1920" 
-            alt="Articles background"
+            src={aboutBg}
+            alt="Fond écrits"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/65 to-black/95" />
@@ -97,12 +43,11 @@ export default function Articles() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3 }}
           >
-            <Link href="/">
-              <a className="inline-flex items-center gap-2 text-white/60 hover:text-[#d4af37] transition-colors mb-8">
-                <ArrowLeft className="w-4 h-4" />
-                <span className="text-sm uppercase tracking-wider">Retour à l'accueil</span>
-              </a>
-            </Link>
+            <BackToSectionLink
+              href="/#writings"
+              label="Retour aux écrits"
+              className="inline-flex items-center gap-2 text-white/60 hover:text-[#d4af37] transition-colors mb-8"
+            />
           </motion.div>
           
           {/* Title */}
@@ -119,11 +64,11 @@ export default function Articles() {
             </div>
             
             <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-white mb-6">
-              Tous les <span className="text-gold-gradient italic">Articles</span>
+              Tous les <span className="text-gold-gradient italic">Écrits</span>
             </h1>
             
             <p className="text-white/60 text-lg md:text-xl font-light max-w-xl mx-auto">
-              Explorez notre collection d'écrits sur la poésie, l'art et la philosophie.
+              Explorez la collection de poèmes et textes d'Amale Haddazi.
             </p>
           </motion.div>
         </div>
@@ -139,9 +84,10 @@ export default function Articles() {
                 initial={{ opacity: 0, y: 40 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.06, duration: 0.4 }}
-                className="group cursor-pointer"
+                className="group"
               >
-                <div className="bg-white border border-[#d4af37]/10 overflow-hidden hover:border-[#d4af37]/30 hover:shadow-xl transition-all duration-500">
+                <Link href={`/articles/${article.id}`}>
+                  <a className="block bg-white border border-[#d4af37]/10 overflow-hidden hover:border-[#d4af37]/30 hover:shadow-xl transition-all duration-500">
                   {/* Image */}
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <img 
@@ -183,11 +129,12 @@ export default function Articles() {
                     
                     {/* Read More */}
                     <span className="inline-flex items-center gap-2 text-sm uppercase tracking-wider text-foreground group-hover:text-[#d4af37] transition-colors">
-                      Lire l'article
+                      Lire le poème
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </span>
                   </div>
-                </div>
+                  </a>
+                </Link>
               </motion.article>
             ))}
           </div>

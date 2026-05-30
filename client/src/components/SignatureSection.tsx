@@ -1,28 +1,13 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Sparkles, PenLine, Gem, Handshake, Quote } from "lucide-react";
+import { Sparkles, PenLine, Gem, Handshake, Quote, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-
 import signe1 from "@assets/Signature/signe1.jpg";
 import signe6 from "@assets/Signature/signe6.jpg";
+import { signatureItems } from "@/data/signature";
 
-const pillars = [
-  {
-    icon: PenLine,
-    title: "Écriture sur mesure",
-    desc: "Textes pour mariages, entreprises, événements privés.",
-  },
-  {
-    icon: Gem,
-    title: "Éditions limitées",
-    desc: "Recueils et objets littéraires en petites séries.",
-  },
-  {
-    icon: Handshake,
-    title: "Collaborations",
-    desc: "Marques, galeries et maisons partenaires.",
-  },
-];
+const icons = [PenLine, Gem, Handshake];
 
 export function SignatureSection() {
   const ref = useRef(null);
@@ -40,7 +25,6 @@ export function SignatureSection() {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-          {/* Images */}
           <motion.div
             initial={{ opacity: 0, x: -60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -48,24 +32,13 @@ export function SignatureSection() {
             className="relative space-y-6"
           >
             <div className="relative aspect-[4/5] overflow-hidden shadow-luxury border border-[#d4af37]/20">
-              <img
-                src={signe1}
-                alt="Ligne signature Starlume"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
+              <img src={signe1} alt="Ligne signature Starlume" className="w-full h-full object-cover" loading="lazy" />
             </div>
             <div className="absolute -bottom-8 -right-4 md:right-8 w-48 md:w-56 aspect-square overflow-hidden border-4 border-background shadow-xl hidden sm:block">
-              <img
-                src={signe6}
-                alt="Détail signature"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
+              <img src={signe6} alt="Détail signature" className="w-full h-full object-cover" loading="lazy" />
             </div>
           </motion.div>
 
-        {/* Texte */}
           <motion.div
             initial={{ opacity: 0, x: 60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -74,14 +47,12 @@ export function SignatureSection() {
           >
             <div className="flex items-center gap-4">
               <Sparkles className="w-5 h-5 text-[#d4af37]" />
-              <span className="text-[#d4af37] text-xs font-bold tracking-[0.4em] uppercase">
-                Signature
-              </span>
+              <span className="text-[#d4af37] text-xs font-bold tracking-[0.4em] uppercase">Signature</span>
               <div className="flex-1 h-[1px] bg-gradient-to-r from-[#d4af37]/50 to-transparent" />
             </div>
 
             <h2 className="font-serif text-5xl md:text-6xl text-foreground leading-tight">
-              L’art d’une <span className="text-gold-gradient italic">signature</span>
+              L'art d'une <span className="text-gold-gradient italic">signature</span>
             </h2>
 
             <div className="relative pl-8 border-l-2 border-[#d4af37]/30">
@@ -96,37 +67,39 @@ export function SignatureSection() {
               poésie, esthétique et accompagnement sur mesure pour vos projets les plus précieux.
             </p>
 
-            <ul className="space-y-6">
-              {pillars.map((item, i) => (
-                <motion.li
-                  key={item.title}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: 0.15 + i * 0.06 }}
-                  className="flex gap-4"
-                >
-                  <div className="w-12 h-12 shrink-0 rounded-full bg-[#d4af37]/10 flex items-center justify-center">
-                    <item.icon className="w-5 h-5 text-[#d4af37]" />
-                  </div>
-                  <div>
-                    <p className="font-serif text-xl text-foreground">{item.title}</p>
-                    <p className="text-muted-foreground text-sm">{item.desc}</p>
-                  </div>
-                </motion.li>
-              ))}
+            <ul className="space-y-4">
+              {signatureItems.map((item, i) => {
+                const Icon = icons[i] ?? PenLine;
+                return (
+                  <motion.li
+                    key={item.id}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={isInView ? { opacity: 1, x: 0 } : {}}
+                    transition={{ delay: 0.15 + i * 0.06 }}
+                  >
+                    <Link href={`/signature/${item.id}`}>
+                      <a className="flex gap-4 p-4 border border-[#d4af37]/10 hover:border-[#d4af37]/30 hover:bg-[#d4af37]/5 transition-all group">
+                        <div className="w-12 h-12 shrink-0 rounded-full bg-[#d4af37]/10 flex items-center justify-center group-hover:bg-[#d4af37]/20 transition-colors">
+                          <Icon className="w-5 h-5 text-[#d4af37]" />
+                        </div>
+                        <div className="flex-grow">
+                          <p className="font-serif text-xl text-foreground group-hover:text-[#d4af37] transition-colors">{item.title}</p>
+                          <p className="text-muted-foreground text-sm">{item.description}</p>
+                        </div>
+                        <ArrowRight className="w-5 h-5 text-[#d4af37] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 self-center" />
+                      </a>
+                    </Link>
+                  </motion.li>
+                );
+              })}
             </ul>
 
             <div className="pt-4 flex items-center gap-6 border-t border-[#d4af37]/20">
-              <span
-                className="font-serif text-4xl italic text-[#d4af37]"
-                style={{ fontFamily: "'Pinyon Script', cursive" }}
-              >
+              <span className="font-serif text-4xl italic text-[#d4af37]" style={{ fontFamily: "'Pinyon Script', cursive" }}>
                 H.AMALE
               </span>
               <div className="h-10 w-px bg-[#d4af37]/30" />
-              <p className="text-sm text-muted-foreground uppercase tracking-widest">
-                Ligne exclusive
-              </p>
+              <p className="text-sm text-muted-foreground uppercase tracking-widest">Ligne exclusive</p>
             </div>
 
             <Button

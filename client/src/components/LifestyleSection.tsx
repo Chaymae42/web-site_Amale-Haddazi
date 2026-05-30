@@ -1,6 +1,8 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { Sparkles, Flower2, Sun, Coffee } from "lucide-react";
+import { Sparkles, ArrowRight } from "lucide-react";
+import { Link } from "wouter";
+import { Button } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
@@ -8,49 +10,10 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { lifestyleItems } from "@/data/lifestyle";
+import { Coffee, Flower2, Sun } from "lucide-react";
 
-import lifstyle1 from "@assets/LifeStyle/lifstyle1.jpg";
-import lifstyle2 from "@assets/LifeStyle/lifstyle2.jpg";
-import lifstyle3 from "@assets/LifeStyle/lifstyle3.jpg";
-
-type LifestyleItem = {
-  id: number;
-  title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  icon: typeof Flower2;
-};
-
-const lifestyleItems: LifestyleItem[] = [
-  {
-    id: 1,
-    title: "Promenade au jardin",
-    subtitle: "Instant personnel",
-    description:
-      "Un moment calme en plein air, entre nature, lumiere et presence simple.",
-    image: lifstyle1,
-    icon: Coffee,
-  },
-  {
-    id: 2,
-    title: "Moments partages",
-    subtitle: "Rencontre",
-    description:
-      "Une photo de groupe qui garde la chaleur des rencontres et des liens humains.",
-    image: lifstyle2,
-    icon: Flower2,
-  },
-  {
-    id: 3,
-    title: "Complicites culturelles",
-    subtitle: "Souvenir",
-    description:
-      "Un souvenir collectif dans un cadre verdoyant, entre amitie, voyage et echange.",
-    image: lifstyle3,
-    icon: Sun,
-  },
-];
+const iconMap = { 1: Coffee, 2: Flower2, 3: Sun };
 
 export function LifestyleSection() {
   const ref = useRef(null);
@@ -85,48 +48,60 @@ export function LifestyleSection() {
             Moments & <span className="text-gold-gradient italic">Rencontres</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg tracking-wide">
-            Des instants personnels et des souvenirs partages autour du voyage, de la culture et des rencontres.
+            Des instants personnels et des souvenirs partagés autour du voyage, de la culture et des rencontres.
           </p>
         </motion.div>
 
         <div className="relative px-10 md:px-14">
           <Carousel opts={{ align: "start", loop: true }} className="w-full">
             <CarouselContent className="-ml-4">
-              {lifestyleItems.map((item, index) => (
-                <CarouselItem
-                  key={item.id}
-                  className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
-                >
-                  <motion.article
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: index * 0.1, duration: 0.45 }}
-                    className="group h-full"
+              {lifestyleItems.map((item, index) => {
+                const Icon = iconMap[item.id as keyof typeof iconMap] ?? Sparkles;
+                return (
+                  <CarouselItem
+                    key={item.id}
+                    className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
                   >
-                    <div className="relative aspect-[4/5] overflow-hidden mb-6 shadow-luxury">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 border border-[#d4af37]/0 group-hover:border-[#d4af37]/40 transition-colors duration-500 pointer-events-none" />
-                      <div className="absolute top-4 left-4 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-md">
-                        <item.icon className="w-5 h-5 text-[#d4af37]" />
+                    <motion.article
+                      initial={{ opacity: 0, y: 50 }}
+                      animate={isInView ? { opacity: 1, y: 0 } : {}}
+                      transition={{ delay: index * 0.1, duration: 0.45 }}
+                      className="group h-full flex flex-col"
+                    >
+                      <div className="relative aspect-[4/5] overflow-hidden mb-6 shadow-luxury">
+                        <img
+                          src={item.image}
+                          alt={item.title}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 border border-[#d4af37]/0 group-hover:border-[#d4af37]/40 transition-colors duration-500 pointer-events-none" />
+                        <div className="absolute top-4 left-4 w-12 h-12 rounded-full bg-white/90 flex items-center justify-center shadow-md">
+                          <Icon className="w-5 h-5 text-[#d4af37]" />
+                        </div>
                       </div>
-                    </div>
-                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#d4af37] font-bold">
-                      {item.subtitle}
-                    </span>
-                    <h3 className="font-serif text-3xl text-foreground mt-2 mb-3 group-hover:text-[#d4af37] transition-colors">
-                      {item.title}
-                    </h3>
-                    <p className="text-foreground/70 font-light leading-relaxed">
-                      {item.description}
-                    </p>
-                  </motion.article>
-                </CarouselItem>
-              ))}
+                      <span className="text-[10px] uppercase tracking-[0.3em] text-[#d4af37] font-bold">
+                        {item.subtitle}
+                      </span>
+                      <h3 className="font-serif text-3xl text-foreground mt-2 mb-3 group-hover:text-[#d4af37] transition-colors">
+                        {item.title}
+                      </h3>
+                      <p className="text-foreground/70 font-light leading-relaxed flex-grow mb-4">
+                        {item.description}
+                      </p>
+                      <Button
+                        asChild
+                        className="btn-luxury text-white hover:text-white w-full uppercase tracking-[0.15em] rounded-none py-4 font-bold text-xs"
+                      >
+                        <Link href={`/lifestyle/${item.id}`}>
+                          Plus de détails
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Link>
+                      </Button>
+                    </motion.article>
+                  </CarouselItem>
+                );
+              })}
             </CarouselContent>
 
             <CarouselPrevious className="left-0 border-[#d4af37]/40 text-[#d4af37] bg-white/90 hover:bg-[#d4af37]/10" />
