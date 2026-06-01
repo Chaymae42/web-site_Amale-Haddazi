@@ -7,6 +7,7 @@ import {
   HighlightsBox,
   InfoCard,
 } from "@/components/detail/DetailPageLayout";
+import { DetailSidebarImage } from "@/components/detail/DetailImageCarousel";
 import { getLifestyleById, getOtherLifestyleItems } from "@/data/lifestyle";
 import NotFound from "@/pages/not-found";
 
@@ -46,9 +47,11 @@ export default function LifestyleDetail() {
       }))}
       sidebar={
         <>
-          <div className="border border-[#d4af37]/10 overflow-hidden bg-white">
-            <img src={item.image} alt={item.title} className="w-full aspect-[4/5] object-cover" />
-          </div>
+          <DetailSidebarImage
+            image={item.image}
+            alt={item.title}
+            minHeightClassName="min-h-[280px] md:min-h-[360px]"
+          />
           <HighlightsBox title="En résumé" items={item.highlights} icon={Heart} />
         </>
       }

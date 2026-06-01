@@ -8,6 +8,7 @@ import {
   HighlightsBox,
   InfoCard,
 } from "@/components/detail/DetailPageLayout";
+import { DetailSidebarImage } from "@/components/detail/DetailImageCarousel";
 import { getProductById, getOtherProducts } from "@/data/products";
 import { formatEuroToDh } from "@/lib/currency";
 import NotFound from "@/pages/not-found";
@@ -61,9 +62,11 @@ export default function ProductDetail() {
       }))}
       sidebar={
         <>
-          <div className="border border-[#d4af37]/10 overflow-hidden bg-white">
-            <img src={product.image} alt={product.title} className="w-full aspect-[3/4] object-contain bg-black/5" />
-          </div>
+          <DetailSidebarImage
+            image={product.image}
+            alt={product.title}
+            minHeightClassName="min-h-[280px] md:min-h-[360px]"
+          />
           <HighlightsBox title="Caractéristiques" items={product.highlights} icon={Star} />
           <Button
             onClick={handleOrder}

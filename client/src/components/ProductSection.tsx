@@ -2,9 +2,22 @@ import { motion, useInView } from "framer-motion";
 import { formatEuroToDh } from "@/lib/currency";
 import { Button } from "@/components/ui/button";
 import { ShoppingBag, Sparkles, Star, ArrowRight } from "lucide-react";
-import { Link } from "wouter";
 import { useRef } from "react";
 import { products } from "@/data/products";
+import {
+  sectionCarouselArrowNextClass,
+  sectionCarouselArrowPrevClass,
+  sectionCarouselShellClass,
+} from "@/components/detail/SectionCarouselCardImage";
+import {
+  DetailCardCta,
+  SectionDetailCardLink,
+} from "@/components/detail/SectionDetailCardLink";
+import {
+  homeSectionClass,
+  homeSectionHeader,
+  homeSectionPadFirst,
+} from "@/components/sections/sectionLayout";
 import {
   Carousel,
   CarouselContent,
@@ -24,7 +37,11 @@ export function ProductSection() {
   };
 
   return (
-    <section id="products" className="py-32 relative overflow-hidden" ref={ref}>
+    <section
+      id="products"
+      className={`${homeSectionClass} ${homeSectionPadFirst}`}
+      ref={ref}
+    >
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background" />
       <div className="absolute top-20 left-0 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-[120px]" />
       <div className="absolute bottom-20 right-0 w-80 h-80 bg-[#d4af37]/5 rounded-full blur-[100px]" />
@@ -41,7 +58,7 @@ export function ProductSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.45 }}
-          className="text-center mb-20 space-y-6"
+          className={homeSectionHeader}
         >
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="w-20 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]/50" />
@@ -63,8 +80,8 @@ export function ProductSection() {
           </p>
         </motion.div>
 
-        <div className="relative px-10 md:px-14 pt-2 pb-2">
-          <Carousel opts={{ align: "start", loop: true }} className="w-full">
+        <div className={`${sectionCarouselShellClass} pt-2 pb-2`}>
+          <Carousel opts={{ align: "center", loop: true }} className="w-full">
             <CarouselContent className="-ml-4">
               {products.map((product, index) => (
                 <CarouselItem
@@ -77,7 +94,8 @@ export function ProductSection() {
                     transition={{ delay: index * 0.06, duration: 0.4 }}
                     className="group h-full"
                   >
-                    <div className="relative h-full">
+                    <SectionDetailCardLink href={`/products/${product.id}`}>
+                      <div className="relative h-full">
                       <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-white shadow-luxury group-hover:shadow-luxury-hover transition-all duration-400 border border-[#d4af37]/10 group-hover:border-[#d4af37]/30">
                         <motion.span
                           initial={{ opacity: 0, scale: 0 }}
@@ -99,12 +117,17 @@ export function ProductSection() {
                           />
                         </div>
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none" />
-                        <div className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                        <div className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 transition-all duration-500 group-hover:opacity-100">
                           <Button
-                            onClick={() => handleWhatsApp(product.title)}
-                            className="btn-luxury text-white hover:text-white uppercase tracking-[0.2em] rounded-none px-8 py-5 transform translate-y-8 group-hover:translate-y-0 transition-all duration-350 font-bold text-xs"
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleWhatsApp(product.title);
+                            }}
+                            className="relative z-20 btn-luxury transform translate-y-8 text-white transition-all duration-350 group-hover:translate-y-0 hover:text-white rounded-none px-8 py-5 text-xs font-bold uppercase tracking-[0.2em]"
                           >
-                            <ShoppingBag className="w-4 h-4 mr-2" />
+                            <ShoppingBag className="mr-2 h-4 w-4" />
                             Commander
                           </Button>
                         </div>
@@ -135,33 +158,22 @@ export function ProductSection() {
                           {product.price !== null ? formatEuroToDh(product.price) : "Sur Devis"}
                         </p>
 
-                        <Button
-                          asChild
-                          className="btn-luxury text-white hover:text-white w-full uppercase tracking-[0.15em] rounded-none py-4 font-bold text-xs"
-                        >
-                          <Link href={`/products/${product.id}`}>
-                            En savoir plus
-                            <ArrowRight className="w-4 h-4 ml-2" />
-                          </Link>
-                        </Button>
+                        <DetailCardCta>
+                          En savoir plus
+                          <ArrowRight className="h-4 w-4" />
+                        </DetailCardCta>
                       </div>
                     </div>
+                    </SectionDetailCardLink>
                   </motion.article>
                 </CarouselItem>
               ))}
             </CarouselContent>
 
-            <CarouselPrevious className="left-0 border-[#d4af37]/40 text-[#d4af37] bg-white/90 hover:bg-[#d4af37]/10" />
-            <CarouselNext className="right-0 border-[#d4af37]/40 text-[#d4af37] bg-white/90 hover:bg-[#d4af37]/10" />
+            <CarouselPrevious className={sectionCarouselArrowPrevClass} />
+            <CarouselNext className={sectionCarouselArrowNextClass} />
           </Carousel>
         </div>
-
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={isInView ? { scaleX: 1 } : {}}
-          transition={{ delay: 0.25, duration: 0.45 }}
-          className="mt-24 luxury-divider"
-        />
       </div>
     </section>
   );

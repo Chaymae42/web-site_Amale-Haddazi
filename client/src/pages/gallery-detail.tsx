@@ -7,6 +7,7 @@ import {
   HighlightsBox,
   InfoCard,
 } from "@/components/detail/DetailPageLayout";
+import { DetailSidebarImage } from "@/components/detail/DetailImageCarousel";
 import { getGalleryById, getOtherGalleryItems } from "@/data/gallery";
 import NotFound from "@/pages/not-found";
 
@@ -47,9 +48,7 @@ export default function GalleryDetail() {
       }))}
       sidebar={
         <>
-          <div className="border border-[#d4af37]/10 overflow-hidden bg-white">
-            <img src={item.image} alt={item.title} className="w-full object-contain bg-black/5" />
-          </div>
+          <DetailSidebarImage image={item.image} alt={item.title} />
           <HighlightsBox title="Moments clés" items={item.highlights} icon={Images} />
         </>
       }

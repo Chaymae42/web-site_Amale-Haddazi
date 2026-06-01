@@ -16,6 +16,7 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { getEventById, getOtherEvents } from "@/data/events";
+import { DetailSidebarImage } from "@/components/detail/DetailImageCarousel";
 import { RelatedItemsCarousel } from "@/components/detail/RelatedItemsCarousel";
 import { BackToSectionLink } from "@/components/detail/BackToSectionLink";
 import NotFound from "@/pages/not-found";
@@ -184,13 +185,7 @@ export default function EventDetail() {
               transition={{ duration: 0.4, delay: 0.15 }}
               className="space-y-8"
             >
-              <div className="border border-[#d4af37]/10 overflow-hidden bg-white">
-                <img
-                  src={event.image}
-                  alt={event.title}
-                  className="w-full aspect-[4/3] object-contain bg-black/5"
-                />
-              </div>
+              <DetailSidebarImage image={event.image} alt={event.title} />
 
               <div className="bg-white border border-[#d4af37]/10 p-8">
                 <div className="flex items-center gap-3 mb-6">
@@ -236,7 +231,6 @@ export default function EventDetail() {
                 date: other.date,
                 href: `/events/${other.id}`,
               }))}
-              imageClassName="object-contain"
             />
           </div>
         </section>

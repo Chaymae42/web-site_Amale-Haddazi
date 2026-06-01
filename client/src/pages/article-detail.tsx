@@ -7,6 +7,7 @@ import {
   HighlightsBox,
   InfoCard,
 } from "@/components/detail/DetailPageLayout";
+import { DetailSidebarImage } from "@/components/detail/DetailImageCarousel";
 import { getArticleById, getOtherArticles } from "@/data/articles";
 import NotFound from "@/pages/not-found";
 
@@ -48,9 +49,7 @@ export default function ArticleDetail() {
       }))}
       sidebar={
         <>
-          <div className="border border-[#d4af37]/10 overflow-hidden bg-white">
-            <img src={article.image} alt={article.title} className="w-full aspect-[16/10] object-contain bg-black/5" />
-          </div>
+          <DetailSidebarImage image={article.image} alt={article.title} />
           <HighlightsBox title="Points clés" items={article.highlights} icon={BookOpen} />
         </>
       }
