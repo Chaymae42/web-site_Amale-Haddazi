@@ -23,6 +23,14 @@ import {
   homeSectionClass,
   homeSectionHeader,
   homeSectionPad,
+  homeSectionContainer,
+  homeSectionBadge,
+  homeSectionTitle,
+  homeSectionDescription,
+  sectionCarouselContentClass,
+  sectionCarouselItemClass,
+  sectionCarouselArticleClass,
+  sectionCarouselCardCtaClass,
 } from "@/components/sections/sectionLayout";
 import { Coffee, Flower2, Sun } from "lucide-react";
 
@@ -42,7 +50,7 @@ export function LifestyleSection() {
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className={homeSectionContainer}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -54,59 +62,60 @@ export function LifestyleSection() {
             <Sparkles className="w-5 h-5 text-[#d4af37]" />
             <div className="w-20 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]/50" />
           </div>
-          <span className="inline-block px-4 py-1 text-[10px] uppercase tracking-[0.4em] text-[#d4af37] border border-[#d4af37]/30 rounded-full bg-[#d4af37]/5">
-            Art de vivre
+          <span className={homeSectionBadge}>
+            Esthétique et art de vivre
           </span>
-          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl text-foreground leading-tight">
-            Moments & <span className="text-gold-gradient italic">Rencontres</span>
+          <h2 className={homeSectionTitle}>
+            Esthétique & <span className="text-gold-gradient italic">art de vivre</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto font-light text-lg tracking-wide">
+          <p className={`${homeSectionDescription} max-w-2xl`}>
             Des instants personnels et des souvenirs partagés autour du voyage, de la culture et des rencontres.
           </p>
         </motion.div>
 
         <div className={sectionCarouselShellClass}>
           <Carousel opts={{ align: "center", loop: true }} className="w-full">
-            <CarouselContent className="-ml-4">
+            <CarouselContent className={sectionCarouselContentClass}>
               {lifestyleItems.map((item, index) => {
                 const Icon = iconMap[item.id as keyof typeof iconMap] ?? Sparkles;
                 return (
                   <CarouselItem
                     key={item.id}
-                    className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
+                    className={sectionCarouselItemClass}
                   >
                     <motion.article
                       initial={{ opacity: 0, y: 50 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
                       transition={{ delay: index * 0.1, duration: 0.45 }}
-                      className="group h-full flex flex-col"
+                      className={sectionCarouselArticleClass}
                     >
-                      <SectionDetailCardLink href={`/lifestyle/${item.id}`}>
-                        <div className="flex h-full flex-col">
+                      <SectionDetailCardLink href={`/lifestyle/${item.id}`} className="flex h-full w-full flex-col">
+                        <div className="flex h-[580px] flex-col overflow-hidden border border-[#d4af37]/10 bg-white transition-all duration-300 hover:border-[#d4af37]/30 hover:shadow-lg sm:h-[560px]">
                           <SectionCarouselCardImage
                             src={item.image}
                             alt={item.title}
-                            aspectClassName="aspect-[4/5]"
-                            className="mb-6 shadow-luxury"
+                            className="h-[190px] sm:h-[220px]"
                           >
                             <div className="pointer-events-none absolute inset-0 border border-[#d4af37]/0 transition-colors duration-500 group-hover:border-[#d4af37]/40" />
-                            <div className="absolute top-4 left-4 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 shadow-md">
-                              <Icon className="h-5 w-5 text-[#d4af37]" />
+                            <div className="absolute top-3 left-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow-md sm:top-4 sm:left-4 sm:h-12 sm:w-12">
+                              <Icon className="h-4 w-4 text-[#d4af37] sm:h-5 sm:w-5" />
                             </div>
                           </SectionCarouselCardImage>
-                          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#d4af37]">
-                            {item.subtitle}
-                          </span>
-                          <h3 className="mb-3 mt-2 font-serif text-3xl text-foreground transition-colors group-hover:text-[#d4af37]">
-                            {item.title}
-                          </h3>
-                          <p className="mb-4 flex-grow font-light leading-relaxed text-foreground/70">
-                            {item.description}
-                          </p>
-                          <DetailCardCta>
-                            Plus de détails
-                            <ArrowRight className="h-4 w-4" />
-                          </DetailCardCta>
+                          <div className="flex min-h-0 flex-1 flex-col gap-2 p-4 sm:gap-3 sm:p-6">
+                            <span className="shrink-0 text-[10px] font-bold uppercase tracking-[0.15em] text-[#d4af37] sm:tracking-[0.25em]">
+                              {item.subtitle}
+                            </span>
+                            <h3 className="shrink-0 font-serif text-lg leading-snug text-foreground transition-colors group-hover:text-[#d4af37] line-clamp-2 sm:text-xl">
+                              {item.title}
+                            </h3>
+                            <p className="flex-1 text-sm leading-relaxed text-foreground/80 sm:text-base">
+                              {item.description}
+                            </p>
+                            <DetailCardCta className={sectionCarouselCardCtaClass}>
+                              Plus de détails
+                              <ArrowRight className="h-4 w-4" />
+                            </DetailCardCta>
+                          </div>
                         </div>
                       </SectionDetailCardLink>
                     </motion.article>

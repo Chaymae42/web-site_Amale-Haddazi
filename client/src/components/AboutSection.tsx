@@ -5,7 +5,15 @@ import signe6 from "@assets/Signature/signe6.jpg";
 import { useRef } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { homeSectionClass, homeSectionPad } from "@/components/sections/sectionLayout";
+import {
+  homeSectionClass,
+  homeSectionPad,
+  homeSectionContainer,
+  homeSectionHeader,
+  homeSectionBadge,
+  homeSectionTitle,
+  homeSectionDescription,
+} from "@/components/sections/sectionLayout";
 
 const highlights = [
   { icon: Feather, title: "Poésie", description: "L'art des mots" },
@@ -23,13 +31,33 @@ export function AboutSection() {
       <div className="absolute top-1/4 -left-[10%] w-[40%] h-[40%] bg-[#d4af37]/5 blur-[150px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/4 -right-[10%] w-[35%] h-[35%] bg-[#d4af37]/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className={homeSectionContainer}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.45 }}
+          className={`${homeSectionHeader} lg:hidden`}
+        >
+          <div className="flex items-center justify-center gap-4 mb-2">
+            <div className="w-20 h-[1px] bg-gradient-to-r from-transparent to-[#d4af37]/50" />
+            <Sparkles className="w-5 h-5 text-[#d4af37]" />
+            <div className="w-20 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]/50" />
+          </div>
+          <span className={homeSectionBadge}>À Propos</span>
+          <h2 className={homeSectionTitle}>
+            L'Âme derrière <span className="text-gold-gradient italic">les mots</span>
+          </h2>
+          <p className={homeSectionDescription}>
+            Passionnée des lettres, exploratrice des émotions humaines.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-16">
           <motion.div
             initial={{ opacity: 0, x: -60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="relative space-y-6"
+            className="relative w-full lg:mx-0"
           >
             <div className="relative aspect-[4/5] overflow-hidden shadow-luxury border border-[#d4af37]/20">
               <img
@@ -53,26 +81,26 @@ export function AboutSection() {
             initial={{ opacity: 0, x: 60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
           >
-            <div className="flex items-center gap-4">
-              <Sparkles className="w-5 h-5 text-[#d4af37]" />
-              <span className="text-[#d4af37] text-xs font-bold tracking-[0.4em] uppercase">À Propos</span>
+            <div className="hidden lg:flex items-center gap-3 sm:gap-4">
+              <Sparkles className="w-5 h-5 shrink-0 text-[#d4af37]" />
+              <span className="text-[#d4af37] text-[10px] sm:text-xs font-bold tracking-[0.3em] sm:tracking-[0.4em] uppercase">À Propos</span>
               <div className="flex-1 h-[1px] bg-gradient-to-r from-[#d4af37]/50 to-transparent" />
             </div>
 
-            <h2 className="font-serif text-5xl md:text-6xl text-foreground leading-tight">
+            <h2 className={`${homeSectionTitle} hidden lg:block text-left`}>
               L'Âme derrière <span className="text-gold-gradient italic">les mots</span>
             </h2>
 
-            <div className="relative pl-8 border-l-2 border-[#d4af37]/30">
-              <Quote className="absolute -left-3 -top-2 w-6 h-6 text-[#d4af37]/50" />
-              <p className="font-serif text-xl italic text-foreground/90 leading-relaxed">
+            <div className="relative pl-6 sm:pl-8 border-l-2 border-[#d4af37]/30">
+              <Quote className="absolute -left-3 -top-2 w-5 h-5 sm:w-6 sm:h-6 text-[#d4af37]/50" />
+              <p className="font-serif text-lg sm:text-xl italic text-foreground/90 leading-relaxed">
                 La beauté sauvera le monde, et les mots sont nos plus belles armes de paix.
               </p>
             </div>
 
-            <p className="text-foreground/80 text-lg font-light leading-relaxed">
+            <p className="text-foreground/80 text-base sm:text-lg font-light leading-relaxed">
               Passionnée des lettres, exploratrice des émotions humaines, je tisse des liens entre le visible
               et l'invisible. Chaque texte est une invitation au voyage intérieur —{" "}
               <span className="text-[#d4af37] font-medium">la beauté élève l'âme</span> et transforme notre
@@ -89,12 +117,12 @@ export function AboutSection() {
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: 0.15 + i * 0.06 }}
                   >
-                    <div className="flex gap-4 p-4 border border-[#d4af37]/10 bg-[#d4af37]/[0.02]">
-                      <div className="w-12 h-12 shrink-0 rounded-full bg-[#d4af37]/10 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-[#d4af37]" />
+                    <div className="flex gap-3 sm:gap-4 p-3 sm:p-4 border border-[#d4af37]/10 bg-[#d4af37]/[0.02]">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 rounded-full bg-[#d4af37]/10 flex items-center justify-center">
+                        <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#d4af37]" />
                       </div>
-                      <div className="flex-grow">
-                        <p className="font-serif text-xl text-foreground">{item.title}</p>
+                      <div className="flex-grow min-w-0">
+                        <p className="font-serif text-lg sm:text-xl text-foreground">{item.title}</p>
                         <p className="text-muted-foreground text-sm">{item.description}</p>
                       </div>
                     </div>
@@ -103,20 +131,20 @@ export function AboutSection() {
               })}
             </ul>
 
-            <div className="pt-4 flex items-center gap-6 border-t border-[#d4af37]/20">
+            <div className="pt-4 flex flex-wrap items-center gap-4 sm:gap-6 border-t border-[#d4af37]/20">
               <span
-                className="font-serif text-4xl italic text-[#d4af37]"
+                className="font-serif text-3xl sm:text-4xl italic text-[#d4af37]"
                 style={{ fontFamily: "'Pinyon Script', cursive" }}
               >
                 H.AMALE
               </span>
-              <div className="h-10 w-px bg-[#d4af37]/30" />
-              <p className="text-sm text-muted-foreground uppercase tracking-widest">Auteure & Poétesse</p>
+              <div className="hidden sm:block h-10 w-px bg-[#d4af37]/30" />
+              <p className="text-xs sm:text-sm text-muted-foreground uppercase tracking-widest">Auteure & Poétesse</p>
             </div>
 
             <Button
               asChild
-              className="btn-luxury text-white hover:text-white rounded-none px-8 py-5 uppercase tracking-[0.15em] font-bold text-xs"
+              className="btn-luxury w-full sm:w-auto text-white hover:text-white rounded-none px-8 py-5 uppercase tracking-[0.15em] font-bold text-xs"
             >
               <Link href="/about">
                 En savoir plus

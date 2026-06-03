@@ -19,7 +19,7 @@ export function Footer() {
     { label: 'Événements', href: '#events' },
     { label: 'Galerie', href: '#gallery' },
     { label: 'Signature', href: '#signature' },
-    { label: 'Art de vivre', href: '#lifestyle' },
+    { label: 'Esthétique et art de vivre', href: '#lifestyle' },
     { label: 'Écrits', href: '#writings' },
     { label: 'À propos', href: '#about' },
     { label: 'Contact', href: '#contact' },
@@ -38,7 +38,7 @@ export function Footer() {
         {/* Animated Stars */}
         <div className="absolute inset-0 stars-bg opacity-30" />
         
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 40 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -95,7 +95,7 @@ export function Footer() {
         {/* Ambient Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#d4af37]/5 blur-[150px] rounded-full pointer-events-none" />
 
-        <div className="container mx-auto px-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 mb-8 md:mb-10">
             
             {/* Brand Section */}

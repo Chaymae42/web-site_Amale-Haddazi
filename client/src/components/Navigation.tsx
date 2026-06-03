@@ -44,7 +44,7 @@ export function Navigation() {
     { href: "#events", label: "Événements", id: "events" },
     { href: "#gallery", label: "Galerie", id: "gallery" },
     { href: "#signature", label: "Signature", id: "signature" },
-    { href: "#lifestyle", label: "Art de vivre", id: "lifestyle" },
+    { href: "#lifestyle", label: "Esthétique et art de vivre", id: "lifestyle" },
     { href: "#writings", label: "Écrits", id: "writings" },
     { href: "#about", label: "À propos", id: "about" },
     { href: "#contact", label: "Contact", id: "contact" },
@@ -74,7 +74,7 @@ export function Navigation() {
             : "h-24 bg-gradient-to-b from-black/85 to-transparent border-b-0"
         }`}
       >
-        <div className="container mx-auto px-6 h-full grid grid-cols-[auto_1fr_auto] items-center gap-4 md:gap-6 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 h-full grid grid-cols-[auto_1fr_auto] items-center gap-3 sm:gap-4 md:gap-6 relative z-10">
           {/* Logo */}
           <Link href="/">
             <motion.a 
@@ -86,8 +86,8 @@ export function Navigation() {
                 <img 
                   src={logo} 
                   alt="Logo H.Amale Starlume" 
-                  className={`w-auto object-contain origin-left -ml-1 scale-[1.2] md:scale-[1.24] transition-transform duration-500 group-hover:scale-[1.3] ${
-                    scrolled ? "h-16 md:h-20" : "h-20 md:h-24"
+                  className={`w-auto object-contain origin-left -ml-1 scale-100 sm:scale-[1.2] md:scale-[1.24] transition-transform duration-500 group-hover:scale-[1.05] sm:group-hover:scale-[1.3] ${
+                    scrolled ? "h-14 sm:h-16 md:h-20" : "h-16 sm:h-20 md:h-24"
                   }`}
                   style={{
                     filter: "drop-shadow(0 0 24px rgba(212, 175, 55, 0.45))"

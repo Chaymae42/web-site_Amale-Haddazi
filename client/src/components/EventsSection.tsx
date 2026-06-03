@@ -23,6 +23,20 @@ import {
   homeSectionClass,
   homeSectionHeader,
   homeSectionPad,
+  homeSectionContainer,
+  homeSectionBadge,
+  homeSectionTitle,
+  homeSectionDescription,
+  sectionCarouselCardBody,
+  sectionCarouselCardTitle,
+  sectionCarouselContentClass,
+  sectionCarouselItemClass,
+  sectionCarouselArticleClass,
+  sectionCarouselCardShellClass,
+  sectionCarouselCardCtaClass,
+  sectionCarouselCardDescriptionClass,
+  sectionCarouselCardMetaClass,
+  sectionCarouselCardMetaLineClass,
 } from "@/components/sections/sectionLayout";
 
 export function EventsSection() {
@@ -35,7 +49,7 @@ export function EventsSection() {
       <div className="absolute top-20 right-0 w-96 h-96 bg-[#d4af37]/5 rounded-full blur-[120px]" />
       <div className="absolute bottom-20 left-0 w-80 h-80 bg-[#d4af37]/5 rounded-full blur-[100px]" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className={homeSectionContainer}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -48,35 +62,35 @@ export function EventsSection() {
             <div className="w-20 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]/50" />
           </div>
 
-          <span className="inline-block px-4 py-1 text-[10px] uppercase tracking-[0.4em] text-[#d4af37] border border-[#d4af37]/30 rounded-full bg-[#d4af37]/5">
+          <span className={homeSectionBadge}>
             Agenda
           </span>
 
-          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl text-foreground leading-tight">
+          <h2 className={homeSectionTitle}>
             Événements & <span className="text-gold-gradient">Spectacles</span>
           </h2>
 
-          <p className="text-muted-foreground max-w-xl mx-auto font-light text-lg tracking-wide">
+          <p className={homeSectionDescription}>
             Lectures, scènes et rencontres où l'art des mots prend vie.
           </p>
         </motion.div>
 
         <div className={sectionCarouselShellClass}>
           <Carousel opts={{ align: "center", loop: true }} className="w-full">
-            <CarouselContent className="-ml-4">
+            <CarouselContent className={sectionCarouselContentClass}>
               {events.map((event, index) => (
                 <CarouselItem
                   key={event.id}
-                  className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
+                  className={sectionCarouselItemClass}
                 >
                   <motion.article
                     initial={{ opacity: 0, y: 40 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className="group h-full"
+                    className={sectionCarouselArticleClass}
                   >
-                    <SectionDetailCardLink href={`/events/${event.id}`}>
-                      <div className="flex h-full flex-col overflow-hidden border border-[#d4af37]/10 bg-white transition-all duration-300 hover:border-[#d4af37]/30 hover:shadow-lg">
+                    <SectionDetailCardLink href={`/events/${event.id}`} className="flex h-full w-full flex-col">
+                      <div className={sectionCarouselCardShellClass}>
                         <SectionCarouselCardImage src={event.image} alt={event.title}>
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                           <span className="absolute top-3 left-3 px-3 py-1 bg-[#d4af37] text-[10px] font-bold uppercase tracking-wider text-white">
@@ -87,27 +101,27 @@ export function EventsSection() {
                           </span>
                         </SectionCarouselCardImage>
 
-                        <div className="flex flex-grow flex-col space-y-4 p-6">
-                          <h3 className="font-serif text-2xl leading-snug text-foreground transition-colors group-hover:text-[#d4af37] md:text-3xl">
+                        <div className={sectionCarouselCardBody}>
+                          <h3 className={sectionCarouselCardTitle}>
                             {event.title}
                           </h3>
 
-                          <div className="flex flex-col gap-2 text-sm text-muted-foreground">
-                            <span className="flex items-center gap-2">
-                              <Calendar className="h-4 w-4 text-[#d4af37]" />
+                          <div className={sectionCarouselCardMetaClass}>
+                            <span className={sectionCarouselCardMetaLineClass}>
+                              <Calendar className="h-4 w-4 shrink-0 text-[#d4af37]" />
                               {event.date}
                             </span>
-                            <span className="flex items-center gap-2">
-                              <MapPin className="h-4 w-4 text-[#d4af37]" />
+                            <span className={sectionCarouselCardMetaLineClass}>
+                              <MapPin className="h-4 w-4 shrink-0 text-[#d4af37]" />
                               {event.location}
                             </span>
                           </div>
 
-                          <p className="flex-grow text-base leading-relaxed text-foreground/70">
+                          <p className={sectionCarouselCardDescriptionClass}>
                             {event.description}
                           </p>
 
-                          <DetailCardCta className="py-5">Plus de détails</DetailCardCta>
+                          <DetailCardCta className={sectionCarouselCardCtaClass}>Plus de détails</DetailCardCta>
                         </div>
                       </div>
                     </SectionDetailCardLink>

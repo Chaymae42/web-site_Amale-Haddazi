@@ -23,6 +23,18 @@ import {
   homeSectionClass,
   homeSectionHeader,
   homeSectionPad,
+  homeSectionContainer,
+  homeSectionBadge,
+  homeSectionTitle,
+  homeSectionDescription,
+  sectionCarouselCardBody,
+  sectionCarouselCardTitle,
+  sectionCarouselContentClass,
+  sectionCarouselItemClass,
+  sectionCarouselArticleClass,
+  sectionCarouselCardShellClass,
+  sectionCarouselCardCtaClass,
+  sectionCarouselCardDescriptionClass,
 } from "@/components/sections/sectionLayout";
 
 export function SignatureSection() {
@@ -34,7 +46,7 @@ export function SignatureSection() {
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#d4af37]/5 blur-[120px] rounded-full" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className={homeSectionContainer}>
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -47,15 +59,15 @@ export function SignatureSection() {
             <div className="w-20 h-[1px] bg-gradient-to-l from-transparent to-[#d4af37]/50" />
           </div>
 
-          <span className="inline-block px-4 py-1 text-[10px] uppercase tracking-[0.4em] text-[#d4af37] border border-[#d4af37]/30 rounded-full bg-[#d4af37]/5">
+          <span className={homeSectionBadge}>
             Signature
           </span>
 
-          <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl leading-tight">
-            <span className="text-gold-gradient">Signature</span>
+          <h2 className={`${homeSectionTitle} text-gold-gradient`}>
+            Signature
           </h2>
 
-          <p className="text-muted-foreground max-w-xl mx-auto font-light text-lg tracking-wide">
+          <p className={homeSectionDescription}>
             Écriture sur mesure, éditions limitées et collaborations — poésie, esthétique et
             accompagnement pour vos projets les plus précieux.
           </p>
@@ -63,20 +75,20 @@ export function SignatureSection() {
 
         <div className={sectionCarouselShellClass}>
           <Carousel opts={{ align: "center", loop: true }} className="w-full">
-            <CarouselContent className="-ml-4">
+            <CarouselContent className={sectionCarouselContentClass}>
               {signatureItems.map((item, index) => (
                 <CarouselItem
                   key={item.id}
-                  className="pl-4 basis-full sm:basis-1/2 lg:basis-1/3"
+                  className={sectionCarouselItemClass}
                 >
                   <motion.article
                     initial={{ opacity: 0, y: 40 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className="group h-full"
+                    className={sectionCarouselArticleClass}
                   >
-                    <SectionDetailCardLink href={`/signature/${item.id}`}>
-                      <div className="flex h-full flex-col overflow-hidden border border-[#d4af37]/10 bg-white transition-all duration-300 hover:border-[#d4af37]/30 hover:shadow-lg">
+                    <SectionDetailCardLink href={`/signature/${item.id}`} className="flex h-full w-full flex-col">
+                      <div className={sectionCarouselCardShellClass}>
                         <SectionCarouselCardImage src={item.image} alt={item.title}>
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                           <span className="absolute top-3 left-3 px-3 py-1 bg-[#d4af37] text-[10px] font-bold uppercase tracking-wider text-white">
@@ -87,16 +99,16 @@ export function SignatureSection() {
                           </span>
                         </SectionCarouselCardImage>
 
-                        <div className="flex flex-grow flex-col space-y-4 p-6">
-                          <h3 className="font-serif text-2xl leading-snug text-foreground transition-colors group-hover:text-[#d4af37] md:text-3xl">
+                        <div className={sectionCarouselCardBody}>
+                          <h3 className={sectionCarouselCardTitle}>
                             {item.title}
                           </h3>
 
-                          <p className="flex-grow text-base leading-relaxed text-foreground/70">
+                          <p className={sectionCarouselCardDescriptionClass}>
                             {item.description}
                           </p>
 
-                          <DetailCardCta className="py-5">Plus de détails</DetailCardCta>
+                          <DetailCardCta className={sectionCarouselCardCtaClass}>Plus de détails</DetailCardCta>
                         </div>
                       </div>
                     </SectionDetailCardLink>

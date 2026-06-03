@@ -1,10 +1,14 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+/** Hauteur d'affiche fixe — identique entre toutes les cartes */
+export const sectionCarouselCardImageClass =
+  "relative flex h-[220px] w-full shrink-0 items-center justify-center overflow-hidden bg-[#faf8f5] p-3";
 
 /** Zone image centrée dans les cartes des carousels de section (accueil) */
 export function SectionCarouselCardImage({
   src,
   alt,
-  aspectClassName = "aspect-[16/10]",
   className = "",
   children,
 }: {
@@ -15,9 +19,7 @@ export function SectionCarouselCardImage({
   children?: ReactNode;
 }) {
   return (
-    <div
-      className={`relative flex ${aspectClassName} items-center justify-center overflow-hidden bg-[#faf8f5] p-3 ${className}`}
-    >
+    <div className={cn(sectionCarouselCardImageClass, className)}>
       <img
         src={src}
         alt={alt}

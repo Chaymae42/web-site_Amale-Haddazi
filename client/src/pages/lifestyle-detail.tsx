@@ -26,7 +26,7 @@ export default function LifestyleDetail() {
   return (
     <DetailPageLayout
       backHref="/#lifestyle"
-      backLabel="Retour à l'art de vivre"
+      backLabel="Retour à Esthétique et art de vivre"
       title={item.title}
       description={item.description}
       image={item.image}
