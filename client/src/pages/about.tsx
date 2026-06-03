@@ -4,7 +4,8 @@ import { useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
-import aboutBg from "@assets/0a3deca7-eb91-4a9b-9231-c9b4fbd592af_1765987299925.jpg";
+import signe1 from "@assets/Signature/signe1.jpg";
+import signe6 from "@assets/Signature/signe6.jpg";
 import { BackToSectionLink } from "@/components/detail/BackToSectionLink";
 
 const features = [
@@ -46,7 +47,7 @@ export default function AboutPage() {
 
       <section className="pt-24 relative overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src={aboutBg} alt="Amale Haddazi" className="w-full h-full object-cover" />
+          <img src={signe1} alt="H. Amale — portrait" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-background" />
         </div>
 
@@ -120,8 +121,23 @@ export default function AboutPage() {
               transition={{ delay: 0.1 }}
               className="space-y-6"
             >
-              <div className="relative aspect-[4/5] overflow-hidden border border-[#d4af37]/20 shadow-luxury">
-                <img src={aboutBg} alt="Portrait" className="w-full h-full object-cover" />
+              <div className="relative w-full pb-10 sm:pb-12">
+                <div className="relative aspect-[4/5] overflow-hidden border border-[#d4af37]/20 shadow-luxury">
+                  <img
+                    src={signe1}
+                    alt="H. Amale — portrait"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="absolute -bottom-4 -right-2 w-32 aspect-square overflow-hidden border-4 border-background shadow-xl sm:-bottom-8 sm:-right-4 sm:w-48 md:right-8 md:w-56">
+                  <img
+                    src={signe6}
+                    alt="Détail — H. Amale"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
               </div>
 
               {features.map((feature) => (

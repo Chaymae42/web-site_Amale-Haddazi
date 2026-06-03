@@ -57,7 +57,7 @@ export function AboutSection() {
             initial={{ opacity: 0, x: -60 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="relative w-full lg:mx-0"
+            className="relative w-full pb-10 sm:pb-12 lg:mx-0"
           >
             <div className="relative aspect-[4/5] overflow-hidden shadow-luxury border border-[#d4af37]/20">
               <img
@@ -67,7 +67,7 @@ export function AboutSection() {
                 loading="lazy"
               />
             </div>
-            <div className="absolute -bottom-8 -right-4 md:right-8 w-48 md:w-56 aspect-square overflow-hidden border-4 border-background shadow-xl hidden sm:block">
+            <div className="absolute -bottom-4 -right-2 w-32 aspect-square overflow-hidden border-4 border-background shadow-xl sm:-bottom-8 sm:-right-4 sm:w-48 md:right-8 md:w-56">
               <img
                 src={signe6}
                 alt="Détail — H. Amale"

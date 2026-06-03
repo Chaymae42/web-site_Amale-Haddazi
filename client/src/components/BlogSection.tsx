@@ -27,15 +27,27 @@ import {
   homeSectionContainer,
   homeSectionTitle,
   homeSectionDescription,
-  sectionCarouselCardBody,
   sectionCarouselCardTitle,
-  sectionCarouselContentClass,
-  sectionCarouselItemClass,
-  sectionCarouselArticleClass,
-  sectionCarouselCardShellClass,
-  sectionCarouselCardCtaClass,
-  sectionCarouselCardDescriptionMutedClass,
 } from "@/components/sections/sectionLayout";
+
+/** Mobile : pas d'étirement vertical du carousel — desktop : cartes alignées */
+const writingsCarouselContentClass = "-ml-4 items-start sm:items-stretch";
+
+const writingsCarouselItemClass =
+  "flex pl-4 basis-full sm:basis-1/2 lg:basis-1/3 sm:self-stretch";
+
+const writingsArticleClass = "group flex w-full flex-col sm:h-full";
+
+const writingsCardClass =
+  "flex h-fit w-full flex-col overflow-hidden border border-[#d4af37]/10 bg-white transition-all duration-300 hover:border-[#d4af37]/30 hover:shadow-lg sm:h-[500px]";
+
+const writingsBodyClass =
+  "flex flex-col gap-2 p-4 sm:min-h-0 sm:flex-1 sm:gap-3 sm:p-6";
+
+const writingsDescriptionClass =
+  "shrink-0 text-sm leading-relaxed text-muted-foreground line-clamp-3 sm:min-h-0 sm:flex-1 sm:text-base sm:line-clamp-2";
+
+const writingsCtaClass = "mt-3 shrink-0 py-3 sm:mt-auto sm:py-4";
 
 export function BlogSection() {
   const ref = useRef(null);
@@ -73,20 +85,23 @@ export function BlogSection() {
 
         <div className={sectionCarouselShellClass}>
           <Carousel opts={{ align: "center", loop: true }} className="w-full">
-            <CarouselContent className={sectionCarouselContentClass}>
+            <CarouselContent className={writingsCarouselContentClass}>
               {articles.map((article, index) => (
                 <CarouselItem
                   key={article.id}
-                  className={sectionCarouselItemClass}
+                  className={writingsCarouselItemClass}
                 >
                   <motion.article
                     initial={{ opacity: 0, y: 40 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className={sectionCarouselArticleClass}
+                    className={writingsArticleClass}
                   >
-                    <SectionDetailCardLink href={`/articles/${article.id}`} className="flex h-full w-full flex-col">
-                      <div className={sectionCarouselCardShellClass}>
+                    <SectionDetailCardLink
+                      href={`/articles/${article.id}`}
+                      className="block w-full sm:flex sm:h-full sm:flex-col"
+                    >
+                      <div className={writingsCardClass}>
                         <SectionCarouselCardImage src={article.image} alt={article.title}>
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
                           <span className="absolute top-3 left-3 px-3 py-1 bg-[#d4af37] text-xs font-semibold uppercase tracking-wider text-white">
@@ -94,7 +109,7 @@ export function BlogSection() {
                           </span>
                         </SectionCarouselCardImage>
 
-                        <div className={sectionCarouselCardBody}>
+                        <div className={writingsBodyClass}>
                           <div className="flex shrink-0 items-center justify-between gap-2 text-sm text-muted-foreground">
                             <span className="flex items-center gap-1.5">
                               <Calendar className="h-4 w-4 shrink-0 text-[#d4af37]" />
@@ -110,11 +125,11 @@ export function BlogSection() {
                             {article.title}
                           </h3>
 
-                          <p className={sectionCarouselCardDescriptionMutedClass}>
+                          <p className={writingsDescriptionClass}>
                             {article.excerpt}
                           </p>
 
-                          <DetailCardCta className={sectionCarouselCardCtaClass}>
+                          <DetailCardCta className={writingsCtaClass}>
                             Lire le poème
                             <ArrowRight className="h-4 w-4" />
                           </DetailCardCta>

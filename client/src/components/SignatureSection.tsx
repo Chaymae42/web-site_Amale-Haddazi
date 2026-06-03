@@ -27,15 +27,27 @@ import {
   homeSectionBadge,
   homeSectionTitle,
   homeSectionDescription,
-  sectionCarouselCardBody,
   sectionCarouselCardTitle,
-  sectionCarouselContentClass,
-  sectionCarouselItemClass,
-  sectionCarouselArticleClass,
-  sectionCarouselCardShellClass,
-  sectionCarouselCardCtaClass,
-  sectionCarouselCardDescriptionClass,
 } from "@/components/sections/sectionLayout";
+
+/** Mobile : pas d'étirement vertical du carousel — desktop : cartes alignées */
+const signatureCarouselContentClass = "-ml-4 items-start sm:items-stretch";
+
+const signatureCarouselItemClass =
+  "flex pl-4 basis-full sm:basis-1/2 lg:basis-1/3 sm:self-stretch";
+
+const signatureArticleClass = "group flex w-full flex-col sm:h-full";
+
+const signatureCardClass =
+  "flex h-fit w-full flex-col overflow-hidden border border-[#d4af37]/10 bg-white transition-all duration-300 hover:border-[#d4af37]/30 hover:shadow-lg sm:h-[500px]";
+
+const signatureBodyClass =
+  "flex flex-col gap-2 p-4 sm:min-h-0 sm:flex-1 sm:gap-3 sm:p-6";
+
+const signatureDescriptionClass =
+  "shrink-0 text-sm leading-relaxed text-foreground/70 line-clamp-3 sm:min-h-0 sm:flex-1 sm:text-base sm:line-clamp-2";
+
+const signatureCtaClass = "mt-3 shrink-0 py-3 sm:mt-auto sm:py-4";
 
 export function SignatureSection() {
   const ref = useRef(null);
@@ -75,20 +87,23 @@ export function SignatureSection() {
 
         <div className={sectionCarouselShellClass}>
           <Carousel opts={{ align: "center", loop: true }} className="w-full">
-            <CarouselContent className={sectionCarouselContentClass}>
+            <CarouselContent className={signatureCarouselContentClass}>
               {signatureItems.map((item, index) => (
                 <CarouselItem
                   key={item.id}
-                  className={sectionCarouselItemClass}
+                  className={signatureCarouselItemClass}
                 >
                   <motion.article
                     initial={{ opacity: 0, y: 40 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className={sectionCarouselArticleClass}
+                    className={signatureArticleClass}
                   >
-                    <SectionDetailCardLink href={`/signature/${item.id}`} className="flex h-full w-full flex-col">
-                      <div className={sectionCarouselCardShellClass}>
+                    <SectionDetailCardLink
+                      href={`/signature/${item.id}`}
+                      className="block w-full sm:flex sm:h-full sm:flex-col"
+                    >
+                      <div className={signatureCardClass}>
                         <SectionCarouselCardImage src={item.image} alt={item.title}>
                           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                           <span className="absolute top-3 left-3 px-3 py-1 bg-[#d4af37] text-[10px] font-bold uppercase tracking-wider text-white">
@@ -99,16 +114,16 @@ export function SignatureSection() {
                           </span>
                         </SectionCarouselCardImage>
 
-                        <div className={sectionCarouselCardBody}>
+                        <div className={signatureBodyClass}>
                           <h3 className={sectionCarouselCardTitle}>
                             {item.title}
                           </h3>
 
-                          <p className={sectionCarouselCardDescriptionClass}>
+                          <p className={signatureDescriptionClass}>
                             {item.description}
                           </p>
 
-                          <DetailCardCta className={sectionCarouselCardCtaClass}>Plus de détails</DetailCardCta>
+                          <DetailCardCta className={signatureCtaClass}>Plus de détails</DetailCardCta>
                         </div>
                       </div>
                     </SectionDetailCardLink>
